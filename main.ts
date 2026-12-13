@@ -1,7 +1,5 @@
-// Ronda Kampung: Lawan Maling Motor — hand-in script.
-// Stages the playable game and its four judge screenshots into the output
-// folder, then builds the dossier the judge reads with the bounty's own
-// vendored helper.
+// Ronda Kampung v2 hand-in: stage the game and its four judge screenshots
+// into the output folder, then build the dossier the judge reads.
 import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,9 +13,8 @@ for (const folder of ['game', 'screenshots']) {
   cpSync(join(here, folder), join(out, folder), { recursive: true });
 }
 
-// Caps from the bounty spec: text and screenshot caps shape the dossier
-// bytes, game caps only refuse — passing them here fails a too-big entry
-// on this machine before it ever reaches the gate.
+// Caps from the bounty: text and screenshots shape the dossier bytes,
+// the game caps only refuse, so failing here beats failing at the gate.
 const dossier = buildDossier(out, {
   text_max_bytes: 163840,
   screenshots: { max: 4, max_bytes: 262144 },
@@ -26,4 +23,4 @@ const dossier = buildDossier(out, {
   game_path_max_bytes: 1000,
 });
 writeFileSync(join(out, 'dossier.json'), dossier);
-console.log(`ronda kampung: game/ + 4 screenshots staged, dossier.json ${dossier.length} bytes -> ${out}`);
+console.log(`ronda kampung v2 (bright dusk): game/ + 4 screenshots staged, dossier.json ${dossier.length} bytes -> ${out}`);
